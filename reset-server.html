@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Server Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .container {
+            text-align: center;
+            padding: 30px;
+            background: #2d2d2d;
+            border-radius: 8px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #ff5252;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #4caf50;
+        }
+        .error {
+            background: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Reset Server Data</h1>
+        <p>This will clear all:</p>
+        <ul style="text-align: left; display: inline-block;">
+            <li>Sessions</li>
+            <li>Users</li>
+            <li>History</li>
+            <li>Chat messages</li>
+            <li>Room IDs</li>
+        </ul>
+        <button onclick="resetServer()">Reset Server Data</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        async function resetServer() {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = 'Resetting...';
+            messageDiv.className = 'message';
+            
+            try {
+                const response = await fetch('http://localhost:3001/api/reset', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    messageDiv.textContent = '✅ ' + data.message;
+                    messageDiv.className = 'message success';
+                } else {
+                    messageDiv.textContent = '❌ Error: ' + (data.message || 'Failed to reset');
+                    messageDiv.className = 'message error';
+                }
+            } catch (error) {
+                messageDiv.textContent = '❌ Error: ' + error.message;
+                messageDiv.className = 'message error';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
